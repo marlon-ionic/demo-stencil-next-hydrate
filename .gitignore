@@ -1,0 +1,112 @@
+# Core dependencies
+node_modules/
+**/node_modules/
+
+# PNPM store & debug logs
+.pnpm-store/
+.pnpm-debug.log*
+shrinkwrap.yaml
+
+# Build outputs (general)
+dist/
+dist-*/
+build/
+build-*/
+tmp/
+temp/
+.cache/
+.cache-loader/
+.npm/
+.pnp.*
+.pnpjs.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+debug.log*
+logs/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing / Coverage
+coverage/
+.nyc_output/
+.jest-cache/
+jest-cache/
+jest-tmp/
+.tap/
+
+# Storybook
+.storybook-out/
+storybook-static/
+
+# Cypress
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# Playwright
+playwright-report/
+playwright/.cache/
+
+# ESLint / Style
+.eslintcache
+.stylelintcache
+
+# Next.js
+.next/
+out/
+.vercel/
+
+# Turbo / Nx / Other monorepo tools
+.turbo/
+.turbopack/
+nx-cache/
+.cache/nx/
+
+# StencilJS
+# Typical stencil output directories (adjust if customized)
+stencil-ds-output-targets/
+loader/
+www/
+www-build/
+hydrate/
+hydrate-ssr/
+*.log
+
+# Generated assets
+*.tgz
+
+# Misc caches
+.parcel-cache/
+.rollup.cache/
+vite.config.ts.timestamp*
+vite.config.mts.timestamp*
+tsconfig.tsbuildinfo
+
+# Local only
+*.local
+*.orig
+
+# Lockfiles from other managers (use pnpm)
+package-lock.json
+yarn.lock
