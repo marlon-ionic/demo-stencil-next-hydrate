@@ -1,3 +1,6 @@
 packages:
-  - 'demos/*'
-  - 'packages/*'
+  - demos/*
+  - packages/*
+
+onlyBuiltDependencies:
+  - puppeteer
