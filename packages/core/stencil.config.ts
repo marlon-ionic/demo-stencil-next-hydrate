@@ -2,6 +2,7 @@ import { Config } from '@stencil/core';
 
 export const config: Config = {
   namespace: 'core',
+  globalStyle: 'src/css/global.css',
   outputTargets: [
     {
       type: 'dist',

@@ -1,4 +1,4 @@
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Prop, h, Host } from '@stencil/core';
 import { format } from '../../utils/utils';
 
 @Component({
@@ -27,6 +27,10 @@ export class MyComponent {
   }
 
   render() {
-    return <div>Hello, World! I'm {this.getText()}</div>;
+    return <Host>
+      <span class="salutation">Hello, World! I'm</span>
+      <span class="name-container">{this.getText()}</span>
+      <span class="footer">visit me on stenciljs.com</span>
+    </Host>;
   }
 }
