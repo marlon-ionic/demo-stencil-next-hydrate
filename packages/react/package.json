@@ -3,6 +3,16 @@
   "version": "1.0.0",
   "description": "",
   "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/components.js",
+      "types": "./dist/types/components.d.ts"
+    },
+    "./ssr": {
+      "import": "./dist/components.server.js",
+      "types": "./dist/types/components.server.d.ts"
+    }
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json"
   },

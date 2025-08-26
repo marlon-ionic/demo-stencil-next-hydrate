@@ -10,6 +10,9 @@ importers:
 
   demos/next:
     dependencies:
+      '@sencillo/react':
+        specifier: workspace:*
+        version: link:../../packages/react
       next:
         specifier: 15.5.0
         version: 15.5.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
