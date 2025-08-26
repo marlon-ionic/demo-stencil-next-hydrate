@@ -1,4 +1,5 @@
 import { Config } from '@stencil/core';
+import { reactOutputTarget } from '@stencil/react-output-target';
 
 export const config: Config = {
   namespace: 'core',
@@ -11,6 +12,7 @@ export const config: Config = {
     {
       type: 'dist-custom-elements',
       customElementsExportBehavior: 'auto-define-custom-elements',
+      dir: 'components',
       externalRuntime: false,
     },
     {
@@ -20,6 +22,14 @@ export const config: Config = {
       type: 'www',
       serviceWorker: null, // disable service workers
     },
+    {
+      type: 'dist-hydrate-script'
+    },
+    reactOutputTarget({
+      hydrateModule: '@sencillo/core/hydrate',
+      outDir: '../react/src',
+      clientModule: '@sencillo/react'
+    })
   ],
   testing: {
     browserHeadless: "shell",
