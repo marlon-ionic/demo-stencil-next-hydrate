@@ -53,6 +53,9 @@ importers:
 
   demos/next-hydrate:
     dependencies:
+      '@sencillo/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       next:
         specifier: 15.5.0
         version: 15.5.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
