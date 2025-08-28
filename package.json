@@ -4,9 +4,13 @@
   "description": "",
   "scripts": {
     "build:core": "pnpm --filter @sencillo/core build",
-    "build:react": "pnpm build:core & pnpm --filter @sencillo/react build",
+    "build:react": "pnpm build:core && pnpm --filter @sencillo/react build",
+    "core": "pnpm --filter @sencillo/core",
     "g": "pnpm --filter @sencillo/core generate",
+    "next": "pnpm --filter @demos/next",
+    "next-hydrate": "pnpm --filter @demos/next-hydrate",
     "start:core": "pnpm --filter @sencillo/core start",
+    "start:next": "pnpm --filter @demos/next dev",
     "start:next:hydrate": "pnpm --filter @demos/next-hydrate dev"
   },
   "keywords": [],

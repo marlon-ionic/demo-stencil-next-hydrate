@@ -8,6 +8,10 @@ export const config: Config = {
     {
       type: 'dist',
       esmLoaderPath: '../loader',
+      copy: [
+        { src: '../dist/core/core.css', dest: '../css/core.css' },
+        { src: '../dist/core/core.css', dest: '../../../react/dist/css/core.css' }
+      ]
     },
     {
       type: 'dist-custom-elements',
