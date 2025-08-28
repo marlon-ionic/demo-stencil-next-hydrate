@@ -1,44 +1,52 @@
 // components/WebComponentRenderer.tsx
-import { JSX } from "react";
+"use client"; // This is the key change!
+
+import { JSX, ReactNode, useState, useEffect } from "react";
 import { renderToString as renderStencilToString } from '@sencillo/core/hydrate';
+import { renderToString as renderReactToString } from 'react-dom/server';
 
 interface WebComponentRendererProps {
-  /** The HTML tag name of the web component to render */
   tagName: string;
-  /** An HTML string to be rendered inside the web component. */
-  innerHTML?: string;
-  /** All other props will be passed as attributes to the web component */
+  children?: ReactNode;
   [key: string]: any;
 }
 
-const WebComponentRenderer = async ({ tagName, innerHTML = '', ...props }: WebComponentRendererProps): Promise<JSX.Element> => {
-  // 1. Convert the props object into an HTML attributes string (this part is unchanged)
-  const attributes = Object.entries(props)
-    .filter(([key, value]) => value !== undefined && value !== null)
-    .map(([key, value]) => {
-      if (typeof value === 'boolean') {
-        return value ? key : '';
+const WebComponentRenderer = ({ tagName, children, ...props }: WebComponentRendererProps): JSX.Element => {
+  const [hydratedHtml, setHydratedHtml] = useState<string>('');
+
+  useEffect(() => {
+    const hydrateComponent = async () => {
+      // 1. Convert props to an attributes string
+      const attributes = Object.entries(props)
+        .filter(([_, value]) => value !== undefined && value !== null)
+        .map(([key, value]) => {
+          if (typeof value === 'boolean') return value ? key : '';
+          return `${key}="${String(value).replace(/"/g, '&quot;')}"`;
+        })
+        .filter(Boolean)
+        .join(' ');
+      
+      // 2. Render React children to an HTML string (now allowed in a Client Component)
+      const childrenHtml = children ? renderReactToString(children) : '';
+
+      // 3. Construct the initial HTML
+      const componentHtml = `<${tagName} ${attributes}>${childrenHtml}</${tagName}>`;
+
+      // 4. Call the Stencil renderer
+      const result = await renderStencilToString(componentHtml, { fullDocument: false });
+
+      // 5. Update the state with the final HTML
+      if (result.html) {
+        setHydratedHtml(result.html);
       }
-      return `${key}="${String(value).replace(/"/g, '&quot;')}"`;
-    })
-    .filter(Boolean)
-    .join(' ');
+    };
 
-  // 2. Construct the HTML, now using the `innerHTML` string prop directly
-  const componentHtml = `<${tagName} ${attributes}>${innerHTML}</${tagName}>`;
+    hydrateComponent();
+  }, [tagName, children, props]); // Re-run if props change
 
-  // 3. Use Stencil's renderToString to generate the hydrated HTML
-  const result = await renderStencilToString(componentHtml, {
-    fullDocument: false,
-  });
-
-  // 4. Render the final, hydrated HTML from Stencil
-  if (result.html) {
-    return <span dangerouslySetInnerHTML={{ __html: result.html }} />;
-  }
-  
-  // Fallback if rendering fails
-  return <div>-- CANNOT RENDER {tagName} --</div>;
-}
+  // Render the final HTML once it's available
+  // The outer div prevents React hydration errors by ensuring the server and client render the same initial empty shell.
+  return <div dangerouslySetInnerHTML={{ __html: hydratedHtml }} />;
+};
 
 export default WebComponentRenderer;

@@ -2,9 +2,11 @@
   "name": "demo-stencil-next-hydrate",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
-    "start:core": "pnpm --filter @sencillo/core start"
+    "build:core": "pnpm --filter @sencillo/core build",
+    "build:react": "pnpm build:core & pnpm --filter @sencillo/react build",
+    "start:core": "pnpm --filter @sencillo/core start",
+    "start:next:hydrate": "pnpm --filter @demos/next-hydrate dev"
   },
   "keywords": [],
   "author": "",

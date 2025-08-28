@@ -12,7 +12,7 @@ const MyComponent = async ({first, last, middle}: MyComponentProps): Promise<JSX
     
     // Use Stencil's renderToString to generate the hydrated HTML
   const result = await renderToString(componentHtml, {
-    
+    fullDocument: false
     // Options can be passed here if needed
   });
 
