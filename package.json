@@ -5,6 +5,7 @@
   "scripts": {
     "build:core": "pnpm --filter @sencillo/core build",
     "build:react": "pnpm build:core & pnpm --filter @sencillo/react build",
+    "g": "pnpm --filter @sencillo/core generate",
     "start:core": "pnpm --filter @sencillo/core start",
     "start:next:hydrate": "pnpm --filter @demos/next-hydrate dev"
   },

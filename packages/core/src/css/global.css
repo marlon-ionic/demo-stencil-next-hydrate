@@ -1,13 +1,12 @@
-:host {
-  --my-theme-color: rgb(85, 15, 166);
-  --my-theme-color-fg: #fff;
-}
+:root {
+  --my-theme-color: #550fa6;
+  --my-theme-color-shadow: #330666;
+  --my-theme-color-tint: #8b56c6;
+  --my-theme-color-contrast: #fff;
+  --my-theme-color-contrast-shadow: #fff;
+  --my-theme-color-contrast-tint: #fff;
 
-:host(my-component) {
-  --my-theme-color: rgb(21, 118, 8);
-}
-
-:host(my-counter) {
---button-padding: 10px 20px;
---my-theme-color: rgb(85, 15, 166);
+  --my-color-primary: rgb(85, 15, 166);
+  --my-color-primary-contrast: white;
+  font-family: Arial, Helvetica, sans-serif;
 }

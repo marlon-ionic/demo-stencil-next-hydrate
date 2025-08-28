@@ -9,6 +9,7 @@
 import * as clientComponents from '@sencillo/react';
 
 import { MyComponent as MyComponentElement } from "@sencillo/core/components/my-component.js";
+import { MyCounter as MyCounterElement } from "@sencillo/core/components/my-counter.js";
 import type { StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent, type HydrateModule, type ReactWebComponent, type SerializeShadowRootOptions } from '@stencil/react-output-target/ssr';
 
@@ -25,5 +26,15 @@ export const MyComponent: StencilReactComponent<MyComponentElement, MyComponentE
     },
     hydrateModule: import('@sencillo/core/hydrate') as Promise<HydrateModule>,
     clientModule: clientComponents.MyComponent as ReactWebComponent<MyComponentElement, MyComponentEvents>,
+    serializeShadowRoot,
+});
+
+export type MyCounterEvents = NonNullable<unknown>;
+
+export const MyCounter: StencilReactComponent<MyCounterElement, MyCounterEvents> = /*@__PURE__*/ createComponent<MyCounterElement, MyCounterEvents>({
+    tagName: 'my-counter',
+    properties: { startCount: 'start-count' },
+    hydrateModule: import('@sencillo/core/hydrate') as Promise<HydrateModule>,
+    clientModule: clientComponents.MyCounter as ReactWebComponent<MyCounterElement, MyCounterEvents>,
     serializeShadowRoot,
 });

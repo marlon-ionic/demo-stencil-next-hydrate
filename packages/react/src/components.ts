@@ -8,6 +8,7 @@
 /* eslint-disable */
 
 import { MyComponent as MyComponentElement, defineCustomElement as defineMyComponent } from "@sencillo/core/components/my-component.js";
+import { MyCounter as MyCounterElement, defineCustomElement as defineMyCounter } from "@sencillo/core/components/my-counter.js";
 import type { StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
@@ -21,4 +22,15 @@ export const MyComponent: StencilReactComponent<MyComponentElement, MyComponentE
     react: React,
     events: {} as MyComponentEvents,
     defineCustomElement: defineMyComponent
+});
+
+export type MyCounterEvents = NonNullable<unknown>;
+
+export const MyCounter: StencilReactComponent<MyCounterElement, MyCounterEvents> = /*@__PURE__*/ createComponent<MyCounterElement, MyCounterEvents>({
+    tagName: 'my-counter',
+    elementClass: MyCounterElement,
+    // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
+    react: React,
+    events: {} as MyCounterEvents,
+    defineCustomElement: defineMyCounter
 });

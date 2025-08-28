@@ -1,6 +1,7 @@
-import { p as proxyCustomElement, H, format, h, a as Host } from './index.js';
+import { p as proxyCustomElement, H, h, a as Host } from './p-sS1NM1-z.js';
+import { format } from './index.js';
 
-const myComponentCss = ":host{border-radius:0.375rem;background-color:var(--my-theme-color, #153078);font-family:sans-serif;color:#fff;overflow:hidden;display:flex;flex:0 0 auto;flex-flow:column nowrap;gap:0.25rem;padding:0.25rem 0}.salutation,.footer{display:flex;justify-content:center;align-items:center;min-height:1.25rem;padding:0 0.5rem}.name-container{align-items:center;background-color:#fff;color:var(--my-theme-color, #153078);display:flex;flex-flow:row nowrap;flex:1 0 auto;font-family:cursive;font-size:1.5rem;font-weight:200;gap:0.25rem;justify-content:center;padding:.5rem 2rem}";
+const myComponentCss = ":host{border-radius:0.375rem;background-color:var(--my-theme-color, #153078);font-family:sans-serif;color:var(--my-theme-color-contrast, #fff);overflow:hidden;display:flex;flex:0 0 auto;flex-flow:column nowrap;gap:0.25rem;padding:0.25rem 0}.salutation,.footer{display:flex;justify-content:center;align-items:center;min-height:1.25rem;padding:0 0.5rem}.name-container{align-items:center;background-color:var(--my-theme-color-contrast, #fff);color:var(--my-theme-color, #153078);display:flex;flex-flow:row nowrap;flex:1 0 auto;font-family:cursive;font-size:1.5rem;font-weight:200;gap:0.25rem;justify-content:center;padding:.5rem 2rem}";
 
 const MyComponent$1 = /*@__PURE__*/ proxyCustomElement(class MyComponent extends H {
     constructor() {
