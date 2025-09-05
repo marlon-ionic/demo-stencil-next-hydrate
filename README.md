@@ -12,7 +12,6 @@ Demo showing how to:
 `demos/next`: Next 15-based project that consumes the Stencil React wrapper (as a control)
 `demos/next-hydrate`: Next 15-based project that consumes the Stencil web componets directly
 
-
 `packages/core`: Stencil project
 `packages/react`: React Component library (consumed by the `demos/next` project)
 
@@ -25,6 +24,18 @@ pnpm install
 ```bash
 pnpm start:next:hydrate
 ```
+
+## Next Dynamic load Demo
+
+```bash
+pnpm start:next
+```
+
+To use this demo run the above command. The demo page shows the two custom components `my-component` and `my-counter`. To view the examples:
+- http://localhost:3000/my-component
+- http://localhost:3000/my-counter
+
+
 
 ## Notes
 
